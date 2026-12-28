@@ -11,11 +11,12 @@ export const photos = {
   gondola: me('gondola', 1012, 1800, { alt: 'A red gondola leaving the station', focus: '60% 55%' }),
   childhood: me('childhood', 1332, 1800, { alt: 'As a child, holding a steel cup at home' }),
   college: me('college', 1350, 1800, { alt: 'Outside the Mechanical Engineering Department at night' }),
+  school: me('school', 1000, 667, { alt: 'A school graduation ceremony, students holding certificates' }),
   friends: me('friends', 1350, 1800, { alt: 'A room full of friends' })
 };
 
 export const heroPhotos = [photos.meadow, photos.snow, photos.waterfall];
-export const gallery = [photos.childhood, photos.friends, photos.college, photos.snow, photos.meadow, photos.autumn, photos.waterfall, photos.gondola];
+export const gallery = [photos.childhood, photos.school, photos.friends, photos.college, photos.snow, photos.meadow, photos.autumn, photos.waterfall, photos.gondola];
 
 export const clips = [
   { id: 'autumn', title: 'Under the chinar', src: 'assets/me/autumn.mp4', poster: 'assets/me/autumn.jpg', w: 1080, h: 1440 },
@@ -27,7 +28,7 @@ export const intro = { title: 'HADEE', line: 'A personal documentary', prompt: '
 
 export const chapters = [
   { id: 'story', title: 'Childhood & Life Story', text: "I was born and brought up in Srinagar.", prompt: 'Where did you grow up? What do you remember first?', photo: photos.childhood },
-  { id: 'school', title: 'School Life', text: "School life shaped my behaviour and character. I met many friends and had a lot of fun there.", prompt: 'Delhi Public School Srinagar, 2021 to 2023. What happened there?', photo: null },
+  { id: 'school', title: 'School Life', text: "School life shaped my behaviour and character. I met many friends and had a lot of fun there.", prompt: 'Delhi Public School Srinagar, 2021 to 2023. What happened there?', photo: photos.school },
   { id: 'college', title: 'College Life', text: "In college life I got to meet new tech geeks and really cool people, who changed my perspective towards engineering.", prompt: 'NIT Srinagar, from 2023. What changed?', photo: photos.college },
   { id: 'friends', title: 'Friends & Memories', text: "I have more cool friends than you, bro.", prompt: 'The people who make the story worth telling.', photo: photos.friends },
   { id: 'hobbies', title: 'Hobbies & Interests', text: "Playing football, singing, coding and researching new core CS topics.", prompt: 'What do you do when nothing is due?', photo: photos.waterfall },

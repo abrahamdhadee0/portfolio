@@ -27,8 +27,8 @@ The site is static: publish the `public/` folder on any static host. The videos 
 ## Media
 
 Your photos and clips: `public/assets/me/` (enhanced copies; the originals are untouched).
-Profile screen animation: `public/assets/gate/background.mp4` with `background.jpg` as its fallback, made from your `backgroundfinal.mp4`.
-Confirm you have permission to use that footage before publishing.
+Profile screen animation: `public/assets/gate/background.mp4` with `background.jpg` as its fallback, made from your own video, `backgroundfinal.mp4`.
+
 Stock footage and stills are from Mixkit (https://mixkit.co/license/).
 
 The earlier three-profile version is in `_previous-version/`; delete it when you no longer want it.
