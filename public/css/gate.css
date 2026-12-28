@@ -1,0 +1,39 @@
+.gate { position: fixed; inset: 0; z-index: 40; display: flex; overflow: auto; background: #141414; padding: 90px 16px 40px; }
+/* full-screen footage: fixed behind the content, cropped to cover, never stretched */
+.gate__scene { position: fixed; animation: fade-in 1.4s ease both; }
+.gate__scene { background: #000; }
+/* lift the eye so it looks out above the heading; the dark lower edge melts into black */
+.gate__scene img, .gate__scene video { transform: translateY(-29%); -webkit-mask-image: linear-gradient(#000 62%, transparent 99%); mask-image: linear-gradient(#000 62%, transparent 99%); }
+.gate__scene::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 55%, rgba(0, 0, 0, .22), rgba(0, 0, 0, .5) 100%); }
+.gate .backdrop-toggle { position: fixed; bottom: 18px; opacity: .6; }
+.gate .backdrop-toggle:hover, .gate .backdrop-toggle:focus-visible { opacity: 1; }
+.gate__title, .profile__name, .profile__tagline, .gate__logo { text-shadow: 0 2px 10px #000; }
+.gate__logo { z-index: 1; position: absolute; top: 20px; left: var(--gutter); font-size: clamp(2.2rem, 3.4vw, 3rem); }
+.gate__inner { position: relative; z-index: 1; margin: auto; width: 100%; text-align: center; animation: gate-in .6s var(--ease) both; }
+@keyframes gate-in { from { opacity: 0; transform: scale(1.12); } }
+.gate__title { font-weight: 500; font-size: clamp(2rem, 3.6vw, 3.6rem); line-height: 1.2; }
+.gate__profiles { display: flex; justify-content: center; flex-wrap: wrap; gap: 28px clamp(14px, 2vw, 34px); margin-top: 2.4rem; }
+.gate__profiles li { width: clamp(132px, 15.5vw, 204px); }
+
+.profile { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 100%; color: #808080; }
+.profile__avatar { width: 100%; aspect-ratio: 1; overflow: hidden; border-radius: 4px; outline: 0 solid #fff; margin-bottom: 8px; transition: transform .25s var(--ease), outline-width .1s; }
+.profile__avatar img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--ease); }
+.profile__name { font-size: clamp(1rem, 1.35vw, 1.35rem); line-height: 1.25; transition: color .2s; }
+.profile__tagline { font-size: .76rem; opacity: .75; }
+.profile:hover .profile__avatar, .profile:focus-visible .profile__avatar { transform: scale(1.08); outline-width: 4px; }
+.profile:hover .profile__avatar img, .profile:focus-visible .profile__avatar img { transform: scale(1.08); }
+.profile:hover, .profile:focus-visible { color: #e5e5e5; }
+.profile:focus-visible { outline: none; }
+
+/* The chosen card flies to the middle and spins up, like a profile switch */
+.switcher { position: fixed; inset: 0; z-index: 60; background: #141414; animation: fade-in .3s ease both; transition: opacity .5s ease; }
+.switcher.is-done { opacity: 0; pointer-events: none; }
+.switcher__avatar { position: fixed; border-radius: 4px; object-fit: cover; transition: all .6s var(--ease); }
+.switcher__ring { position: fixed; top: calc(50% + 92px); left: calc(50% - 24px); width: 48px; height: 48px; border-radius: 50%; border: 4px solid rgba(255, 255, 255, .12); border-top-color: var(--red); animation: spin .8s linear infinite, fade-in .4s .35s both; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes fade-in { from { opacity: 0; } }
+/* four cards: one row, or two by two; never three and one */
+@media (max-width: 660px) {
+  .gate__profiles { max-width: 390px; margin-inline: auto; }
+  .gate__profiles li { width: calc(50% - 14px); max-width: 170px; }
+}
